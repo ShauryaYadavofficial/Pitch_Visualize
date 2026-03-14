@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pitch Visualizer</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header>
+        <h1>🎬 Pitch Visualizer</h1>
+        <p>Paste a narrative. Get a visual storyboard — powered by AI.</p>
+      </header>
+
+      <!-- Input card -->
+      <div class="card">
+        <form id="generate-form">
+          <label for="narrative">Your Narrative</label>
+          <textarea
+            id="narrative"
+            name="narrative"
+            placeholder="A small marketing team was drowning in spreadsheets and missed deadlines. They adopted our project management platform and unified all their campaigns in one dashboard. Within two months, they launched 50% more campaigns and their team finally started leaving the office before sunset."
+            required
+          ></textarea>
+
+          <div class="form-row">
+            <div class="style-wrap">
+              <label for="style">Visual Style</label>
+              <select id="style" name="style">
+                <option value="digital_art">Digital Art</option>
+                <option value="photorealistic">Photorealistic</option>
+                <option value="cinematic">Cinematic</option>
+                <option value="watercolor">Watercolor</option>
+                <option value="comic">Comic Book</option>
+                <option value="corporate">Corporate Illustration</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              id="generate-btn"
+              class="btn btn-primary"
+            >
+              ✦ Generate Storyboard
+            </button>
+          </div>
+
+          <!-- Progress bar -->
+          <div id="progress-wrap">
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+            <div id="progress-label"></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Status line -->
+      <p id="status-msg"></p>
+
+      <!-- Error banner (API key / fatal errors) -->
+      <div id="error-banner" class="error-banner hidden">
+        <div class="error-banner-icon">🔑</div>
+        <div class="error-banner-body">
+          <strong id="error-banner-title">Configuration Error</strong>
+          <p id="error-banner-msg"></p>
+          <pre id="error-banner-steps"></pre>
+        </div>
+      </div>
+
+      <!-- Storyboard panels render here -->
+      <div id="storyboard"></div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
